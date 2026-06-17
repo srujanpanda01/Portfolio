@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srujan Kumar Panda — MBA Aspirant & Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --navy: #0A0F2C;
+    --midnight: #1B2A6B;
+    --cobalt: #2563EB;
+    --cobalt-light: #3B82F6;
+    --gold: #D4AF37;
+    --gold-light: #F0C040;
+    --pearl: #F0F4FF;
+    --white: #FFFFFF;
+    --text-muted: #94A3B8;
+    --glass-bg: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.12);
+    --card-bg: rgba(27,42,107,0.4);
+    --transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  [data-theme="light"] {
+    --navy: #F0F4FF;
+    --midnight: #E2E8F0;
+    --cobalt: #2563EB;
+    --pearl: #0A0F2C;
+    --white: #0A0F2C;
+    --text-muted: #475569;
+    --glass-bg: rgba(0,0,0,0.04);
+    --glass-border: rgba(0,0,0,0.1);
+    --card-bg: rgba(226,232,240,0.8);
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;transition:var(--transition)}
+  /* LOADER */
+  #loader{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem}
+  .loader-name{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,2.5rem);color:var(--gold);letter-spacing:0.15em;opacity:0;animation:fadeUp 0.8s 0.3s forwards}
+  .loader-bar{width:200px;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+  .loader-fill{height:100%;background:linear-gradient(90deg,var(--cobalt),var(--gold));animation:loadFill 1.8s ease-in-out forwards}
+  @keyframes loadFill{from{width:0}to{width:100%}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;transition:var(--transition)}
+  nav.scrolled{background:rgba(10,15,44,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:0.75rem 2rem}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);font-weight:700;letter-spacing:0.05em;text-decoration:none}
+  .nav-logo span{color:var(--white)}
+  .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+  .nav-links a{color:var(--text-muted);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;transition:var(--transition)}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-actions{display:flex;gap:1rem;align-items:center}
+  .btn-dark-toggle{background:none;border:1px solid var(--glass-border);color:var(--white);padding:0.5rem 0.75rem;border-radius:50px;cursor:pointer;font-size:0.85rem;transition:var(--transition)}
+  .btn-dark-toggle:hover{border-color:var(--gold);color:var(--gold)}
+  .btn-resume{background:var(--gold);color:var(--navy);padding:0.5rem 1.25rem;border-radius:50px;font-size:0.85rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:var(--transition)}
+  .btn-resume:hover{background:var(--gold-light);transform:translateY(-1px)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:var(--transition);border-radius:2px}
+  .mobile-menu{display:none;position:fixed;inset:0;background:var(--navy);z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{color:var(--white);text-decoration:none;font-size:1.5rem;font-family:'Playfair Display',serif;transition:var(--transition)}
+  .mobile-menu a:hover{color:var(--gold)}
+  /* HERO */
+  #hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .hero-canvas{position:absolute;inset:0;z-index:0}
+  .hero-gradient{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%, rgba(37,99,235,0.15) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(212,175,55,0.08) 0%, transparent 60%)}
+  .pitch-lines{position:absolute;inset:0;overflow:hidden;opacity:0.04}
+  .pitch-line{position:absolute;width:2px;background:white;transform-origin:top center}
+  .hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:900px}
+  .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);padding:0.4rem 1rem;border-radius:50px;font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;animation:fadeUp 0.6s 0.5s both}
+  .hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  .hero-name{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,8vw,5.5rem);font-weight:900;line-height:1.05;letter-spacing:-0.02em;animation:fadeUp 0.7s 0.7s both}
+  .hero-name .gold{color:var(--gold)}
+  .hero-roles{font-size:clamp(0.85rem,2vw,1.1rem);color:var(--text-muted);letter-spacing:0.15em;text-transform:uppercase;margin:1.25rem 0;animation:fadeUp 0.7s 0.9s both;font-weight:400}
+  .hero-roles .sep{color:var(--cobalt);margin:0 0.5rem}
+  .hero-tagline{font-family:'Playfair Display',serif;font-size:clamp(1rem,2.5vw,1.4rem);font-style:italic;color:var(--pearl);opacity:0.8;margin:1.5rem auto 2.5rem;max-width:620px;line-height:1.6;animation:fadeUp 0.7s 1.1s both}
+  .hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.7s 1.3s both}
+  .btn-primary{background:linear-gradient(135deg,var(--cobalt),var(--midnight));color:white;padding:0.9rem 2rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.9rem;border:1px solid rgba(255,255,255,0.1);transition:var(--transition);display:inline-flex;align-items:center;gap:0.5rem}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(37,99,235,0.3)}
+  .btn-outline{background:transparent;color:var(--gold);padding:0.9rem 2rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:0.9rem;border:1px solid var(--gold);transition:var(--transition);display:inline-flex;align-items:center;gap:0.5rem}
+  .btn-outline:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px)}
+  .hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--text-muted);font-size:0.75rem;letter-spacing:0.1em;animation:bounce 2s infinite}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(var(--gold),transparent)}
+  /* FLOATING ICONS */
+  .float-icons{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .float-icon{position:absolute;font-size:2rem;opacity:0.06;animation:floatAround linear infinite}
+  @keyframes floatAround{0%{transform:translateY(0) rotate(0deg);opacity:0.03}50%{opacity:0.08}100%{transform:translateY(-100px) rotate(360deg);opacity:0.03}}
+  /* SECTIONS */
+  section{padding:6rem 2rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-eyebrow{font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:0.75rem}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.15;margin-bottom:1.5rem}
+  .section-divider{width:50px;height:3px;background:linear-gradient(90deg,var(--cobalt),var(--gold));border-radius:2px;margin-bottom:2.5rem}
+  /* ABOUT */
+  #about{background:linear-gradient(180deg,var(--navy) 0%,rgba(27,42,107,0.3) 100%)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+  .about-visual{position:relative}
+  .about-photo-frame{background:linear-gradient(135deg,var(--cobalt),var(--gold));padding:3px;border-radius:20px;display:inline-block}
+  .about-photo-inner{background:var(--card-bg);backdrop-filter:blur(10px);border-radius:18px;padding:3rem 2rem;text-align:center}
+  .about-initials{font-family:'Playfair Display',serif;font-size:5rem;font-weight:900;color:var(--gold);line-height:1}
+  .about-photo-inner p{color:var(--text-muted);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.5rem}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+  .stat-card{background:var(--glass-bg);border:1px solid var(--glass-border);backdrop-filter:blur(10px);border-radius:12px;padding:1rem;text-align:center}
+  .stat-number{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:var(--gold)}
+  .stat-label{font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.25rem}
+  .about-text p{color:var(--text-muted);line-height:1.8;font-size:0.95rem;margin-bottom:1.25rem}
+  .about-tags{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+  .tag{background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--cobalt-light);padding:0.35rem 0.85rem;border-radius:50px;font-size:0.78rem;font-weight:500;transition:var(--transition)}
+  .tag:hover{background:var(--cobalt);color:white;border-color:var(--cobalt)}
+  /* EDUCATION TIMELINE */
+  #education{background:var(--navy)}
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--cobalt),var(--gold),var(--cobalt))}
+  .timeline-item{position:relative;margin-bottom:3rem;padding-left:2.5rem;opacity:0;transform:translateX(-20px);transition:all 0.6s ease}
+  .timeline-item.visible{opacity:1;transform:translateX(0)}
+  .timeline-dot{position:absolute;left:-2.65rem;top:0.4rem;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid var(--navy);box-shadow:0 0 0 3px var(--gold)}
+  .timeline-card{background:var(--card-bg);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:16px;padding:1.75rem;transition:var(--transition)}
+  .timeline-card:hover{border-color:var(--cobalt);transform:translateX(6px)}
+  .timeline-year{font-size:0.75rem;color:var(--cobalt-light);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem}
+  .timeline-school{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.35rem}
+  .timeline-degree{color:var(--text-muted);font-size:0.88rem;margin-bottom:0.75rem}
+  .cgpa-badge{display:inline-flex;align-items:center;gap:0.4rem;background:linear-gradient(135deg,rgba(37,99,235,0.2),rgba(212,175,55,0.2));border:1px solid var(--gold);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.8rem;font-weight:600;color:var(--gold)}
+  /* EXPERIENCE CARDS */
+  #experience{background:linear-gradient(180deg,rgba(27,42,107,0.2) 0%,var(--navy) 100%)}
+  .exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+  .exp-card{background:var(--card-bg);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;transition:var(--transition);position:relative;overflow:hidden}
+  .exp-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,0.05),transparent);pointer-events:none}
+  .exp-card:hover{border-color:var(--cobalt);transform:translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,0.3)}
+  .exp-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--cobalt),var(--midnight));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;margin-bottom:1.25rem}
+  .exp-company{font-size:0.75rem;color:var(--gold);font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem}
+  .exp-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:0.35rem}
+  .exp-period{font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem}
+  .exp-list{list-style:none;padding:0}
+  .exp-list li{font-size:0.85rem;color:var(--text-muted);padding:0.3rem 0;display:flex;align-items:flex-start;gap:0.6rem;line-height:1.5}
+  .exp-list li::before{content:'▸';color:var(--cobalt-light);font-size:0.7rem;margin-top:0.2rem;flex-shrink:0}
+  /* LEADERSHIP */
+  #leadership{background:var(--navy)}
+  .leadership-card{background:linear-gradient(135deg,rgba(37,99,235,0.1),rgba(212,175,55,0.05));border:1px solid var(--glass-border);border-radius:24px;padding:2.5rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;transition:var(--transition)}
+  .leadership-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .leadership-icon-wrap{width:70px;height:70px;background:linear-gradient(135deg,var(--gold),var(--cobalt));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
+  .leadership-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:0.25rem}
+  .leadership-org{color:var(--cobalt-light);font-size:0.85rem;font-weight:500;margin-bottom:1.25rem}
+  .resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem}
+  .resp-item{display:flex;align-items:center;gap:0.5rem;font-size:0.83rem;color:var(--text-muted)}
+  .resp-item i{color:var(--gold);font-size:0.7rem}
+  /* CRICKET */
+  #cricket{background:linear-gradient(180deg,rgba(27,42,107,0.3) 0%,var(--navy) 100%);position:relative;overflow:hidden}
+  #cricket::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(37,99,235,0.02) 80px,rgba(37,99,235,0.02) 82px);pointer-events:none}
+  .cricket-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .cricket-text p{color:var(--text-muted);line-height:1.8;font-size:0.95rem;margin-bottom:1.25rem}
+  .cricket-quote{background:linear-gradient(135deg,rgba(37,99,235,0.1),rgba(212,175,55,0.1));border-left:4px solid var(--gold);border-radius:0 12px 12px 0;padding:1.5rem;margin:2rem 0;font-family:'Playfair Display',serif;font-style:italic;color:var(--pearl)}
+  .stat-cards-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .cricket-stat{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem;text-align:center;transition:var(--transition)}
+  .cricket-stat:hover{border-color:var(--gold);transform:scale(1.04)}
+  .cricket-stat-icon{font-size:1.5rem;margin-bottom:0.5rem}
+  .cricket-stat-value{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold)}
+  .cricket-stat-label{font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.2rem}
+  .role-model-card{background:linear-gradient(135deg,rgba(37,99,235,0.15),rgba(212,175,55,0.1));border:1px solid var(--gold);border-radius:20px;padding:2rem;margin-top:1.5rem}
+  .rm-header{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+  .rm-avatar{width:56px;height:56px;background:linear-gradient(135deg,var(--cobalt),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--navy)}
+  .rm-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700}
+  .rm-title{font-size:0.78rem;color:var(--gold)}
+  .rm-desc{color:var(--text-muted);font-size:0.85rem;line-height:1.7}
+  /* DANCE */
+  #dance{background:linear-gradient(135deg,var(--navy) 0%,rgba(37,99,235,0.08) 50%,var(--navy) 100%)}
+  .dance-header{text-align:center;margin-bottom:3.5rem}
+  .dance-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .dance-text p{color:var(--text-muted);line-height:1.8;font-size:0.95rem;margin-bottom:1.25rem}
+  .dance-shows{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+  .show-card{background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(37,99,235,0.1));border:1px solid var(--glass-border);border-radius:14px;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:var(--transition)}
+  .show-card:hover{border-color:var(--gold);transform:translateX(6px)}
+  .show-badge{width:44px;height:44px;background:linear-gradient(135deg,var(--gold),var(--cobalt));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .show-name{font-weight:600;font-size:0.92rem}
+  .show-desc{font-size:0.78rem;color:var(--text-muted);margin-top:0.15rem}
+  .dance-visual{position:relative}
+  .dance-spotlight{position:absolute;top:-2rem;right:-2rem;width:200px;height:200px;background:radial-gradient(circle,rgba(212,175,55,0.15) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+  .dance-timeline{position:relative;padding-left:1.5rem}
+  .dance-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),var(--cobalt))}
+  .dt-item{position:relative;padding-left:2rem;margin-bottom:2rem}
+  .dt-dot{position:absolute;left:-2.25rem;top:0.3rem;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--cobalt));box-shadow:0 0 10px rgba(212,175,55,0.5)}
+  .dt-year{font-size:0.72rem;color:var(--gold);font-weight:600;letter-spacing:0.1em;text-transform:uppercase}
+  .dt-event{font-weight:600;font-size:0.9rem;margin:0.2rem 0}
+  .dt-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.5}
+  .achievement-badges{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:2rem}
+  .badge{display:flex;align-items:center;gap:0.4rem;background:linear-gradient(135deg,rgba(212,175,55,0.15),rgba(37,99,235,0.1));border:1px solid var(--gold);border-radius:50px;padding:0.4rem 0.85rem;font-size:0.78rem;font-weight:600;color:var(--gold)}
+  /* AWARDS */
+  #awards{background:var(--navy)}
+  .awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+  .award-card{background:var(--card-bg);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:20px;padding:2rem;text-align:center;transition:var(--transition);position:relative;overflow:hidden}
+  .award-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--cobalt),var(--gold));transform:scaleX(0);transition:var(--transition)}
+  .award-card:hover{transform:translateY(-6px);border-color:var(--cobalt)}
+  .award-card:hover::after{transform:scaleX(1)}
+  .award-icon{font-size:2.5rem;margin-bottom:1rem}
+  .award-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;margin-bottom:0.35rem}
+  .award-org{font-size:0.78rem;color:var(--cobalt-light);margin-bottom:0.5rem}
+  .award-years{font-size:0.75rem;color:var(--text-muted)}
+  /* SKILLS */
+  #skills{background:linear-gradient(180deg,rgba(27,42,107,0.2) 0%,var(--navy) 100%)}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .skill-category{background:var(--card-bg);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:20px;padding:2rem}
+  .skill-cat-title{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem}
+  .skill-cat-title i{font-size:1rem}
+  .skill-item{margin-bottom:1.25rem}
+  .skill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem}
+  .skill-name{font-size:0.87rem;font-weight:500}
+  .skill-pct{font-size:0.75rem;color:var(--gold)}
+  .skill-bar{height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+  .skill-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--cobalt),var(--gold));width:0;transition:width 1.2s ease}
+  .lang-list{display:flex;flex-direction:column;gap:0.75rem}
+  .lang-item{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);border-radius:10px;padding:0.75rem 1rem}
+  .lang-name{font-size:0.87rem;font-weight:500}
+  .lang-dots{display:flex;gap:4px}
+  .lang-dot{width:8px;height:8px;border-radius:50%;background:var(--cobalt)}
+  .lang-dot.empty{background:rgba(255,255,255,0.15)}
+  /* INTERESTS */
+  #interests{background:var(--navy)}
+  .interest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .interest-card{background:var(--card-bg);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem;text-align:center;transition:var(--transition);cursor:default}
+  .interest-card:hover{border-color:var(--gold);transform:translateY(-4px);background:linear-gradient(135deg,rgba(37,99,235,0.1),rgba(212,175,55,0.05))}
+  .interest-icon{font-size:2rem;margin-bottom:0.75rem}
+  .interest-name{font-size:0.85rem;font-weight:600}
+  /* VISION */
+  #vision{background:linear-gradient(135deg,rgba(37,99,235,0.08) 0%,var(--navy) 50%,rgba(212,175,55,0.05) 100%)}
+  .vision-inner{max-width:760px;margin:0 auto;text-align:center}
+  .vision-quote{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,3vw,1.6rem);font-style:italic;line-height:1.7;color:var(--pearl);margin-bottom:2rem;position:relative;padding:0 1.5rem}
+  .vision-quote::before,.vision-quote::after{content:'"';font-size:4rem;color:var(--gold);opacity:0.3;position:absolute;font-family:'Playfair Display',serif;line-height:1}
+  .vision-quote::before{top:-0.5rem;left:-0.5rem}
+  .vision-quote::after{bottom:-2rem;right:-0.5rem}
+  /* CONTACT */
+  #contact{background:var(--navy)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .contact-info-item{display:flex;align-items:center;gap:1.25rem;padding:1.25rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:14px;margin-bottom:1rem;transition:var(--transition);text-decoration:none;color:inherit}
+  .contact-info-item:hover{border-color:var(--cobalt);transform:translateX(4px)}
+  .contact-icon{width:44px;height:44px;background:linear-gradient(135deg,var(--cobalt),var(--midnight));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:white;flex-shrink:0}
+  .contact-detail-label{font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em}
+  .contact-detail-value{font-size:0.9rem;font-weight:500;margin-top:0.15rem}
+  .contact-form{background:var(--card-bg);backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:24px;padding:2.5rem}
+  .form-group{margin-bottom:1.25rem}
+  .form-group label{display:block;font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem}
+  .form-group input,.form-group textarea{width:100%;background:rgba(255,255,255,0.04);border:1px solid var(--glass-border);border-radius:10px;padding:0.8rem 1rem;color:var(--white);font-family:'Inter',sans-serif;font-size:0.9rem;outline:none;transition:var(--transition);resize:vertical}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--cobalt);background:rgba(37,99,235,0.05)}
+  .form-group textarea{min-height:110px}
+  .btn-send{width:100%;background:linear-gradient(135deg,var(--cobalt),var(--midnight));color:white;border:none;padding:0.9rem;border-radius:12px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:0.5rem}
+  .btn-send:hover{transform:translateY(-2px);box-shadow:0 15px 30px rgba(37,99,235,0.3)}
+  /* FOOTER */
+  footer{background:rgba(27,42,107,0.2);border-top:1px solid var(--glass-border);padding:2.5rem 2rem;text-align:center}
+  .footer-inner{max-width:600px;margin:0 auto}
+  .footer-name{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold);margin-bottom:0.5rem}
+  .footer-tagline{font-size:0.8rem;color:var(--text-muted);margin-bottom:1.5rem}
+  .social-links{display:flex;justify-content:center;gap:1rem;margin-bottom:1.5rem}
+  .social-link{width:40px;height:40px;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;transition:var(--transition)}
+  .social-link:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+  .footer-copy{font-size:0.75rem;color:var(--text-muted)}
+  /* SCROLL REVEAL */
+  .reveal{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.4,0,0.2,1)}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  /* STATS COUNTER */
+  .counter{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--gold)}
+  /* TOAST */
+  .toast{position:fixed;bottom:2rem;right:2rem;background:var(--cobalt);color:white;padding:1rem 1.5rem;border-radius:12px;font-size:0.9rem;z-index:5000;transform:translateY(100px);opacity:0;transition:all 0.4s ease}
+  .toast.show{transform:translateY(0);opacity:1}
+  /* RESPONSIVE */
+  @media(max-width:900px){
+    .about-grid,.cricket-grid,.dance-grid,.contact-grid{grid-template-columns:1fr}
+    .about-visual{text-align:center}
+    .skills-grid{grid-template-columns:1fr 1fr}
+    .interest-grid{grid-template-columns:repeat(2,1fr)}
+    .leadership-card{grid-template-columns:1fr}
+    .resp-grid{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .stat-cards-row{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:600px){
+    section{padding:4rem 1.25rem}
+    .skills-grid,.awards-grid,.exp-grid{grid-template-columns:1fr}
+    .interest-grid{grid-template-columns:repeat(2,1fr)}
+    .stat-cards-row{grid-template-columns:1fr 1fr}
+    .nav-actions .btn-resume{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-name">Srujan Kumar Panda</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#cricket" onclick="closeMobile()">Cricket</a>
+  <a href="#dance" onclick="closeMobile()">Dance</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">SKP<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#cricket">Cricket</a></li>
+    <li><a href="#dance">Dance</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-dark-toggle" onclick="toggleTheme()" title="Toggle theme"><i class="fas fa-moon" id="themeIcon"></i></button>
+    <a href="https://srujan-resume-b90489.tiiny.site/" class="btn-resume" ><i class="fas fa-download"></i> Resume</a>
+    <div class="hamburger" onclick="toggleMobile()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-gradient"></div>
+  <div class="float-icons">
+    <span class="float-icon" style="left:8%;top:20%;animation-duration:18s;animation-delay:0s">🏏</span>
+    <span class="float-icon" style="left:85%;top:15%;animation-duration:22s;animation-delay:2s">💃</span>
+    <span class="float-icon" style="left:15%;top:75%;animation-duration:16s;animation-delay:4s">⭐</span>
+    <span class="float-icon" style="left:75%;top:65%;animation-duration:20s;animation-delay:1s">🎯</span>
+    <span class="float-icon" style="left:50%;top:85%;animation-duration:25s;animation-delay:3s">🏆</span>
+    <span class="float-icon" style="left:40%;top:10%;animation-duration:19s;animation-delay:5s">🎓</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🌟 MBA Aspirant & Future Business Leader</div>
+    <h1 class="hero-name">Srujan Kumar<br><span class="gold">Panda</span></h1>
+    <p class="hero-roles">MBA Aspirant <span class="sep">✦</span> Civil Engineer <span class="sep">✦</span> Leader <span class="sep">✦</span> Dancer <span class="sep">✦</span> Cricket Enthusiast</p>
+    <p class="hero-tagline">"Transforming passion into purpose through leadership, creativity, and continuous learning."</p>
+    <div class="hero-cta">
+      <a href="#about" class="btn-primary"><i class="fas fa-compass"></i> View My Journey</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-envelope"></i> Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span style="font-size:0.7rem;letter-spacing:0.1em">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-photo-frame">
+          <div class="about-photo-inner">
+            <div class="about-initials">SKP</div>
+            <p>Srujan Kumar Panda</p>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="counter" data-target="8.73">0</div>
+            <div class="stat-label">CGPA (B.Tech)</div>
+          </div>
+          <div class="stat-card">
+            <div class="counter" data-target="4">0</div>
+            <div class="stat-label">Years of Leadership</div>
+          </div>
+          <div class="stat-card">
+            <div class="counter" data-target="3">0</div>
+            <div class="stat-label">Internships</div>
+          </div>
+          <div class="stat-card">
+            <div class="counter" data-target="10">0</div>
+            <div class="stat-label">Events Organized</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal" style="transition-delay:0.2s">
+        <div class="section-eyebrow">Who I Am</div>
+        <h2 class="section-title">About <span style="color:var(--gold)">Me</span></h2>
+        <div class="section-divider"></div>
+        <p>My name is Srujan Kumar Panda. I completed my schooling in Odisha and pursued my Bachelor's degree in Civil Engineering from Veer Surendra Sai University of Technology. Throughout my academic journey, I have balanced technical excellence with creativity, leadership, and sportsmanship.</p>
+        <p>Beyond academics, I am passionate about cricket, dance, content creation, and event management. These interests have shaped my personality, helping me develop discipline, teamwork, confidence, and leadership qualities that I carry into every aspect of my life.</p>
+        <div class="about-tags">
+          <span class="tag">🏗️ Civil Engineer</span>
+          <span class="tag">🎓 MBA Aspirant</span>
+          <span class="tag">🏏 Cricketer</span>
+          <span class="tag">💃 Dancer</span>
+          <span class="tag">📱 Content Creator</span>
+          <span class="tag">🎯 Event Manager</span>
+          <span class="tag">📊 Digital Marketer</span>
+          <span class="tag">🌱 Lifelong Learner</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-eyebrow reveal">Academic Foundation</div>
+    <h2 class="section-title reveal">Educational <span style="color:var(--gold)">Journey</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-year">2021 – 2025</div>
+          <div class="timeline-school">Veer Surendra Sai University of Technology</div>
+          <div class="timeline-degree">B.Tech in Civil Engineering</div>
+          <span class="cgpa-badge"><i class="fas fa-star"></i> CGPA: 8.73</span>
+        </div>
+      </div>
+      <div class="timeline-item reveal" style="transition-delay:0.15s">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-year">2019 – 2021</div>
+          <div class="timeline-school">ODM Public School</div>
+          <div class="timeline-degree">CBSE · Class XII</div>
+          <span class="cgpa-badge"><i class="fas fa-star"></i> 87.17%</span>
+        </div>
+      </div>
+      <div class="timeline-item reveal" style="transition-delay:0.3s">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-year">2018 – 2019</div>
+          <div class="timeline-school">Saint Joseph's Convent Higher Secondary School</div>
+          <div class="timeline-degree">ICSE · Class X</div>
+          <span class="cgpa-badge"><i class="fas fa-star"></i> 88.4%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-eyebrow reveal">Professional Growth</div>
+    <h2 class="section-title reveal">Experience & <span style="color:var(--gold)">Internships</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-icon">✏️</div>
+        <div class="exp-company">Internshala</div>
+        <div class="exp-title">AutoCAD Training</div>
+        <div class="exp-period"><i class="fas fa-calendar" style="color:var(--cobalt-light);margin-right:0.4rem"></i>May 2023 – June 2023</div>
+        <ul class="exp-list">
+          <li>AutoCAD fundamentals and core tools</li>
+          <li>2D and 3D modeling techniques</li>
+          <li>Practical assignments and projects</li>
+          <li>Documentation and project management</li>
+        </ul>
+      </div>
+      <div class="exp-card reveal" style="transition-delay:0.15s">
+        <div class="exp-icon">🏗️</div>
+        <div class="exp-company">Construction Industry</div>
+        <div class="exp-title">Road & Building — Quality Control</div>
+        <div class="exp-period"><i class="fas fa-calendar" style="color:var(--cobalt-light);margin-right:0.4rem"></i>May 2024</div>
+        <ul class="exp-list">
+          <li>Material testing and quality assurance</li>
+          <li>Site inspections and compliance monitoring</li>
+          <li>Project progress tracking</li>
+          <li>Regulatory compliance adherence</li>
+        </ul>
+      </div>
+      <div class="exp-card reveal" style="transition-delay:0.3s">
+        <div class="exp-icon">📊</div>
+        <div class="exp-company">Google</div>
+        <div class="exp-title">Digital Marketing & E-commerce</div>
+        <div class="exp-period"><i class="fas fa-calendar" style="color:var(--cobalt-light);margin-right:0.4rem"></i>June 2024 – July 2024</div>
+        <ul class="exp-list">
+          <li>SEO and Google Ads campaigns</li>
+          <li>Social Media Marketing strategy</li>
+          <li>Google Analytics and campaign analytics</li>
+          <li>E-commerce funnel optimization</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="container">
+    <div class="section-eyebrow reveal">Leading by Example</div>
+    <h2 class="section-title reveal">Leadership & <span style="color:var(--gold)">Responsibility</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="leadership-card reveal">
+      <div class="leadership-icon-wrap">🏛️</div>
+      <div>
+        <div class="leadership-title">Branch Secretary</div>
+        <div class="leadership-org">Veer Surendra Sai University of Technology · Civil Engineering</div>
+        <div class="resp-grid">
+          <div class="resp-item"><i class="fas fa-check"></i>Managed administrative operations</div>
+          <div class="resp-item"><i class="fas fa-check"></i>Organized Sthapna 2K24</div>
+          <div class="resp-item"><i class="fas fa-check"></i>Coordinated workshops and seminars</div>
+          <div class="resp-item"><i class="fas fa-check"></i>Budget management and planning</div>
+          <div class="resp-item"><i class="fas fa-check"></i>Team leadership and delegation</div>
+          <div class="resp-item"><i class="fas fa-check"></i>Student engagement initiatives</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRICKET -->
+<section id="cricket">
+  <div class="container">
+    <div class="section-eyebrow reveal">Beyond the Boundary</div>
+    <h2 class="section-title reveal">My Cricket <span style="color:var(--gold)">Journey</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="cricket-grid">
+      <div class="cricket-text reveal">
+        <p>Cricket has been one of the most influential aspects of my life. From participating in district-level and university-level cricket tournaments to learning valuable lessons about teamwork, discipline, and resilience, the sport has continuously shaped my mindset.</p>
+        <p>The qualities I learn from cricket — focus, strategic thinking, patience, and leadership — directly influence my academic and professional aspirations.</p>
+        <div class="cricket-quote">The cricket pitch taught me more about life than any classroom ever could. Every delivery is a decision, every innings a strategy.</div>
+        <div class="stat-cards-row">
+          <div class="cricket-stat"><div class="cricket-stat-icon">🏏</div><div class="cricket-stat-value">District</div><div class="cricket-stat-label">Level</div></div>
+          <div class="cricket-stat"><div class="cricket-stat-icon">🎓</div><div class="cricket-stat-value">University</div><div class="cricket-stat-label">Tournaments</div></div>
+          <div class="cricket-stat"><div class="cricket-stat-icon">🏆</div><div class="cricket-stat-value">Team</div><div class="cricket-stat-label">Player</div></div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.2s">
+        <div class="role-model-card">
+          <div class="rm-header">
+            <div class="rm-avatar">KL</div>
+            <div>
+              <div class="rm-name">KL Rahul</div>
+              <div class="rm-title">My Cricket Role Model ⭐</div>
+            </div>
+          </div>
+          <p class="rm-desc">His calm demeanor under pressure, versatility, consistency, and ability to bounce back from setbacks inspire me deeply. I admire how he balances aggression with composure and leads by example both on and off the field.</p>
+        </div>
+        <div style="margin-top:1.5rem">
+          <div style="font-size:0.75rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-weight:600;margin-bottom:1rem">Lessons from Cricket</div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem">
+            <div style="display:flex;align-items:center;gap:0.75rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:10px;padding:0.75rem 1rem"><span style="font-size:1.2rem">🎯</span><span style="font-size:0.87rem">Focus & Strategic Thinking</span></div>
+            <div style="display:flex;align-items:center;gap:0.75rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:10px;padding:0.75rem 1rem"><span style="font-size:1.2rem">🤝</span><span style="font-size:0.87rem">Teamwork & Collaboration</span></div>
+            <div style="display:flex;align-items:center;gap:0.75rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:10px;padding:0.75rem 1rem"><span style="font-size:1.2rem">💪</span><span style="font-size:0.87rem">Resilience Under Pressure</span></div>
+            <div style="display:flex;align-items:center;gap:0.75rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:10px;padding:0.75rem 1rem"><span style="font-size:1.2rem">🧠</span><span style="font-size:0.87rem">Patience & Discipline</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DANCE -->
+<section id="dance">
+  <div class="container">
+    <div class="dance-header">
+      <div class="section-eyebrow reveal" style="text-align:center">Art in Motion</div>
+      <h2 class="section-title reveal" style="text-align:center">Dancing Through <span style="color:var(--gold)">Life</span></h2>
+      <div class="section-divider reveal" style="margin:0 auto 2.5rem"></div>
+    </div>
+    <div class="dance-grid">
+      <div class="dance-text reveal">
+        <p>Dance has been an inseparable part of my life since childhood. What started as a passion gradually became a platform for self-expression, confidence building, and personal growth.</p>
+        <p>Through years of dedication and practice, I had the privilege of being among the few talented dancers selected from Odisha to participate in prestigious national dance reality shows.</p>
+        <div class="dance-shows">
+          <div class="show-card">
+            <div class="show-badge">🌟</div>
+            <div>
+              <div class="show-name">Dance India Dance (DID)</div>
+              <div class="show-desc">National Dance Reality Show · Selected from Odisha</div>
+            </div>
+          </div>
+          <div class="show-card">
+            <div class="show-badge">💫</div>
+            <div>
+              <div class="show-name">Dance Plus</div>
+              <div class="show-desc">National Dance Reality Show · Odisha Representative</div>
+            </div>
+          </div>
+        </div>
+        <div class="achievement-badges">
+          <span class="badge">🏆 National Stage</span>
+          <span class="badge">🎭 Stage Presence</span>
+          <span class="badge">💪 Perseverance</span>
+          <span class="badge">✨ Creativity</span>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.2s">
+        <div class="dance-visual">
+          <div class="dance-spotlight"></div>
+          <div class="dance-timeline">
+            <div class="dt-item">
+              <div class="dt-dot"></div>
+              <div class="dt-year">Childhood</div>
+              <div class="dt-event">The First Step</div>
+              <div class="dt-desc">Discovered a lifelong passion for dance — a language beyond words</div>
+            </div>
+            <div class="dt-item">
+              <div class="dt-dot"></div>
+              <div class="dt-year">School Years</div>
+              <div class="dt-event">Growing Stage</div>
+              <div class="dt-desc">Regular performances, building confidence and technical skills</div>
+            </div>
+            <div class="dt-item">
+              <div class="dt-dot"></div>
+              <div class="dt-year">College Era</div>
+              <div class="dt-event">State Recognition</div>
+              <div class="dt-desc">Recognized among Odisha's finest — selected for national auditions</div>
+            </div>
+            <div class="dt-item">
+              <div class="dt-dot"></div>
+              <div class="dt-year">National Stage</div>
+              <div class="dt-event">Dance India Dance & Dance Plus</div>
+              <div class="dt-desc">Competed at national level, representing the spirit of Odisha</div>
+            </div>
+          </div>
+          <div style="margin-top:2rem;background:linear-gradient(135deg,rgba(212,175,55,0.1),rgba(37,99,235,0.1));border:1px solid var(--gold);border-radius:14px;padding:1.5rem;text-align:center">
+            <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--pearl);line-height:1.6">"Dance continues to remind me that success comes from passion combined with relentless effort."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="container">
+    <div class="section-eyebrow reveal">Recognition & Milestones</div>
+    <h2 class="section-title reveal">Awards & <span style="color:var(--gold)">Achievements</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="awards-grid">
+      <div class="award-card reveal">
+        <div class="award-icon">🎯</div>
+        <div class="award-title">Core Organising Committee</div>
+        <div class="award-org">VASSAUNT × SAMAVESH</div>
+        <div class="award-years">2023 – 2025</div>
+      </div>
+      <div class="award-card reveal" style="transition-delay:0.1s">
+        <div class="award-icon">✨</div>
+        <div class="award-title">Core Organising Committee</div>
+        <div class="award-org">ILLUMINA</div>
+        <div class="award-years">2023 – 2025</div>
+      </div>
+      <div class="award-card reveal" style="transition-delay:0.2s">
+        <div class="award-icon">🏛️</div>
+        <div class="award-title">Core Organising Member</div>
+        <div class="award-org">STHAPNA</div>
+        <div class="award-years">2023 – 2025</div>
+      </div>
+      <div class="award-card reveal" style="transition-delay:0.3s">
+        <div class="award-icon">💃</div>
+        <div class="award-title">National Dance Auditions</div>
+        <div class="award-org">DID & Dance Plus</div>
+        <div class="award-years">Selected from Odisha</div>
+      </div>
+      <div class="award-card reveal" style="transition-delay:0.4s">
+        <div class="award-icon">🏏</div>
+        <div class="award-title">Cricket Tournaments</div>
+        <div class="award-org">District & University Level</div>
+        <div class="award-years">Multiple Years</div>
+      </div>
+      <div class="award-card reveal" style="transition-delay:0.5s">
+        <div class="award-icon">🌐</div>
+        <div class="award-title">Google Digital Marketing</div>
+        <div class="award-org">Google Certification</div>
+        <div class="award-years">2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-eyebrow reveal">Core Competencies</div>
+    <h2 class="section-title reveal">Skills & <span style="color:var(--gold)">Expertise</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-laptop-code"></i> Technical Skills</div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">AutoCAD</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Digital Marketing</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">SEO & Google Ads</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Google Analytics</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" data-width="78"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Project Management</span><span class="skill-pct">82%</span></div><div class="skill-bar"><div class="skill-fill" data-width="82"></div></div></div>
+      </div>
+      <div class="skill-category reveal" style="transition-delay:0.15s">
+        <div class="skill-cat-title"><i class="fas fa-users"></i> Soft Skills</div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Leadership</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Teamwork</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Communication</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Time Management</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+        <div class="skill-item"><div class="skill-header"><span class="skill-name">Adaptability</span><span class="skill-pct">87%</span></div><div class="skill-bar"><div class="skill-fill" data-width="87"></div></div></div>
+      </div>
+      <div class="skill-category reveal" style="transition-delay:0.3s">
+        <div class="skill-cat-title"><i class="fas fa-language"></i> Languages</div>
+        <div class="lang-list">
+          <div class="lang-item"><span class="lang-name">English</span><div class="lang-dots"><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot"></span></div></div>
+          <div class="lang-item"><span class="lang-name">Hindi</span><div class="lang-dots"><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot empty"></span></div></div>
+          <div class="lang-item"><span class="lang-name">Odia</span><div class="lang-dots"><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot"></span><span class="lang-dot"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests">
+  <div class="container">
+    <div class="section-eyebrow reveal">What Drives Me</div>
+    <h2 class="section-title reveal">Interests & <span style="color:var(--gold)">Passions</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="interest-grid">
+      <div class="interest-card reveal"><div class="interest-icon">🏏</div><div class="interest-name">Cricket</div></div>
+      <div class="interest-card reveal" style="transition-delay:0.1s"><div class="interest-icon">💃</div><div class="interest-name">Dance</div></div>
+      <div class="interest-card reveal" style="transition-delay:0.2s"><div class="interest-icon">📱</div><div class="interest-name">Content Creation</div></div>
+      <div class="interest-card reveal" style="transition-delay:0.3s"><div class="interest-icon">🎯</div><div class="interest-name">Event Management</div></div>
+      <div class="interest-card reveal" style="transition-delay:0.4s"><div class="interest-icon">✍️</div><div class="interest-name">Blogging</div></div>
+      <div class="interest-card reveal" style="transition-delay:0.5s"><div class="interest-icon">🌟</div><div class="interest-name">Leadership Dev</div></div>
+      <div class="interest-card reveal" style="transition-delay:0.6s"><div class="interest-icon">📈</div><div class="interest-name">Personal Growth</div></div>
+      <div class="interest-card reveal" style="transition-delay:0.7s"><div class="interest-icon">🧠</div><div class="interest-name">Strategic Thinking</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="container">
+    <div class="section-eyebrow reveal" style="text-align:center">Looking Ahead</div>
+    <h2 class="section-title reveal" style="text-align:center">Vision & <span style="color:var(--gold)">Future Goals</span></h2>
+    <div class="section-divider reveal" style="margin:0 auto 3rem"></div>
+    <div class="vision-inner reveal">
+      <p class="vision-quote">As an aspiring management professional, my goal is to combine technical expertise, leadership experience, creativity, and strategic thinking to create meaningful impact in organizations. I believe continuous learning, adaptability, and innovation are the key drivers of future success.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:3rem">
+        <div style="background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:1.25rem 1.75rem;text-align:center;min-width:150px">
+          <div style="font-size:1.5rem;margin-bottom:0.4rem">🎓</div>
+          <div style="font-size:0.8rem;color:var(--gold);font-weight:600">MBA Degree</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem">Premier B-School</div>
+        </div>
+        <div style="background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:1.25rem 1.75rem;text-align:center;min-width:150px">
+          <div style="font-size:1.5rem;margin-bottom:0.4rem">🚀</div>
+          <div style="font-size:0.8rem;color:var(--gold);font-weight:600">Innovation</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem">Drive Change</div>
+        </div>
+        <div style="background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:1.25rem 1.75rem;text-align:center;min-width:150px">
+          <div style="font-size:1.5rem;margin-bottom:0.4rem">🌍</div>
+          <div style="font-size:0.8rem;color:var(--gold);font-weight:600">Impact</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem">Meaningful Legacy</div>
+        </div>
+        <div style="background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:12px;padding:1.25rem 1.75rem;text-align:center;min-width:150px">
+          <div style="font-size:1.5rem;margin-bottom:0.4rem">🤝</div>
+          <div style="font-size:0.8rem;color:var(--gold);font-weight:600">Leadership</div>
+          <div style="font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem">Inspire Others</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow reveal">Get In Touch</div>
+    <h2 class="section-title reveal">Let's <span style="color:var(--gold)">Connect</span></h2>
+    <div class="section-divider reveal"></div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <p style="color:var(--text-muted);margin-bottom:2rem;font-size:0.95rem;line-height:1.7">Have an opportunity, collaboration idea, or just want to connect? I'd love to hear from you. Let's build something meaningful together.</p>
+        <a href="tel:+917609038117" class="contact-info-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div><div class="contact-detail-label">Phone</div><div class="contact-detail-value">+91 7609038117</div></div>
+        </a>
+        <a href="mailto:srujanpanda21@gmail.com" class="contact-info-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="contact-detail-label">Email</div><div class="contact-detail-value">srujanpanda21@gmail.com</div></div>
+        </a>
+        <a href="https://www.linkedin.com/in/srujankumarpanda/" target="_blank" class="contact-info-item">
+          <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+          <div><div class="contact-detail-label">LinkedIn</div><div class="contact-detail-value">linkedin.com/in/srujankumarpanda</div></div>
+        </a>
+        <div class="contact-info-item" style="cursor:default">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="contact-detail-label">Location</div><div class="contact-detail-value">Odisha, India</div></div>
+        </div>
+      </div>
+      <div class="contact-form reveal" style="transition-delay:0.2s">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="msgName" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="msgEmail" placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="msgSubject" placeholder="MBA Collaboration / Opportunity">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="msgBody" placeholder="Your message here..."></textarea>
+        </div>
+        <button class="btn-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Srujan Kumar Panda</div>
+    <div class="footer-tagline">MBA Aspirant · Civil Engineer · Leader · Dancer · Cricket Enthusiast</div>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/srujankumarpanda/" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+      <a href="mailto:srujanpanda21@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+      <a href="tel:+917609038117" class="social-link"><i class="fas fa-phone"></i></a>
+    </div>
+    <div class="footer-copy">© 2025 Srujan Kumar Panda · MBA Portfolio · Crafted with Passion</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✅ Message sent! Srujan will be in touch soon.</div>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loader').style.opacity='0';
+    setTimeout(()=>document.getElementById('loader').style.display='none',500);
+  },2000);
+});
+
+// NAV SCROLL
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// SCROLL REVEAL
+const revealEls=document.querySelectorAll('.reveal,.timeline-item');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0.12});
+revealEls.forEach(el=>observer.observe(el));
+
+// SKILL BARS
+const skillBars=document.querySelectorAll('.skill-fill');
+const skillObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.width=e.target.dataset.width+'%';
+      skillObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+skillBars.forEach(b=>skillObs.observe(b));
+
+// COUNTER
+function animateCounter(el,target,decimals=0){
+  let start=0;
+  const duration=2000;
+  const step=16;
+  const increment=target/((duration/step));
+  const timer=setInterval(()=>{
+    start+=increment;
+    if(start>=target){start=target;clearInterval(timer)}
+    el.textContent=parseFloat(start.toFixed(decimals));
+  },step);
+}
+const counters=document.querySelectorAll('.counter');
+const cObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const val=parseFloat(e.target.dataset.target);
+      const dec=val%1!==0?2:0;
+      animateCounter(e.target,val,dec);
+      cObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>cObs.observe(c));
+
+// DARK TOGGLE
+let isDark=true;
+function toggleTheme(){
+  isDark=!isDark;
+  document.body.dataset.theme=isDark?'':'light';
+  document.getElementById('themeIcon').className=isDark?'fas fa-moon':'fas fa-sun';
+}
+
+// MOBILE
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// CONTACT FORM
+function sendMessage(){
+  const name=document.getElementById('msgName').value;
+  const email=document.getElementById('msgEmail').value;
+  const subject=document.getElementById('msgSubject').value;
+  const body=document.getElementById('msgBody').value;
+  if(!name||!email||!body){alert('Please fill in all required fields.');return;}
+  const mailtoLink=`mailto:srujanpanda21@gmail.com?subject=${encodeURIComponent(subject||'Message from Portfolio')}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${body}`)}`;
+  window.open(mailtoLink);
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+// RESUME
+function downloadResume(e){
+  e.preventDefault();
+  const t=document.getElementById('toast');
+  t.textContent='📄 Resume download would be triggered here. Please add your resume file!';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+</script>
+</body>
+</html>
